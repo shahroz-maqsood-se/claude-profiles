@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.shahrukhkhan.claudeprofiles</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Claude Profiles</name>
+  <summary>Run several Claude Desktop logins side by side</summary>
+  <description>
+    <p>
+      Claude Profiles runs several separate Claude Desktop logins side by side on one
+      machine, like browser profiles. Work, personal and client accounts stay signed in
+      at the same time. It works with your already-installed Claude Desktop.
+    </p>
+  </description>
+  <launchable type="desktop-id">claude-profiles.desktop</launchable>
+  <icon type="stock">claude-profiles</icon>
+  <url type="homepage">https://github.com/shahrukhkhan007/claude-profiles</url>
+  <url type="bugtracker">https://github.com/shahrukhkhan007/claude-profiles/issues</url>
+  <developer id="com.shahrukhkhan">
+    <name>Shah Rukh Khan</name>
+  </developer>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+</component>

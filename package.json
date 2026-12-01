@@ -90,7 +90,15 @@
         "deb"
       ],
       "category": "Utility",
-      "icon": "build/icon.png"
+      "icon": "build/icons",
+      "synopsis": "Run several Claude Desktop logins side by side"
+    },
+    "deb": {
+      "afterInstall": "build/linux/after-install.sh",
+      "afterRemove": "build/linux/after-remove.sh",
+      "fpm": [
+        "build/linux/com.shahrukhkhan.claudeprofiles.metainfo.xml=/usr/share/metainfo/com.shahrukhkhan.claudeprofiles.metainfo.xml"
+      ]
     },
     "extraResources": [
       {
