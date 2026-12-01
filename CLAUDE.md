@@ -98,6 +98,12 @@ user's conversations.
   so claude.ai rejects the stale one (403) and the profile is logged out on next launch.
   `detail.stop()` asks only the main process (no `--type=` flag) to quit, waits, and forces
   only what's left. Covered by `tests/stop.test.mjs`.
+- **Linux AppImage on restricted userns (Ubuntu 23.10+)** aborts in Chromium's zygote before
+  any JS runs, so `app.commandLine.appendSwitch('no-sandbox')` and JS relaunches can't fix it.
+  `build/linux/appimage-no-sandbox.js` (an `artifactBuildCompleted` hook) repacks the AppImage
+  with an AppRun that adds `--no-sandbox` only when the sysctl is `1` and
+  `unshare --user --map-root-user` fails. The `.deb` is untouched. Test launches with
+  `systemd-run --user`: a shell started from Claude Desktop inherits its AppArmor profile and hides the crash.
 - Cloned apps prompt once for macOS Keychain access ("Claude Safe Storage") — expected.
 - Don't commit build output: `release/`, `dist/`, `node_modules/`, `.cp-debug.log`.
 
