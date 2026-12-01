@@ -64,6 +64,9 @@ function findMksquashfs() {
 }
 
 function patchAppImage(file) {
+  if (process.platform !== 'linux') {
+    throw new Error('Build the Linux AppImage on Linux (the release workflow does): adding the --no-sandbox handling needs unsquashfs/mksquashfs.');
+  }
   const buf = fs.readFileSync(file);
   const off = squashfsOffset(buf);
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'cp-appimage-'));

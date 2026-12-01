@@ -135,6 +135,8 @@ If the AppImage doesn't start at all and mentions FUSE, install it with `sudo ap
 **Optional: keep the sandbox for the AppImage.** Allow user namespaces for it with a one-time
 AppArmor profile. Replace the path with where you keep the AppImage:
 
+> Not yet tested. If the AppImage still starts without the sandbox after adding this, use the `.deb` instead.
+
 ```bash
 sudo tee /etc/apparmor.d/claude-profiles-appimage >/dev/null <<'EOF'
 abi <abi/4.0>,
