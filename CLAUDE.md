@@ -98,6 +98,13 @@ user's conversations.
   so claude.ai rejects the stale one (403) and the profile is logged out on next launch.
   `detail.stop()` asks only the main process (no `--type=` flag) to quit, waits, and forces
   only what's left. Covered by `tests/stop.test.mjs`.
+- **Linux `.deb` uses custom `build/linux/after-install.sh` / `after-remove.sh`.** Ubuntu
+  23.10+ blocks unprivileged user namespaces via AppArmor, so Electron aborts at launch
+  ("SUID sandbox helper ... not configured correctly"). The stock script's `unshare` probe
+  runs as root and passes, so it wrongly leaves `chrome-sandbox` 0755. Ours installs an
+  AppArmor `userns` profile (falls back to SUID). Keep the rest in sync with
+  electron-builder's `templates/linux/after-install.tpl`. Linux icons live in
+  `build/icons/` (16–512px); a lone 1024px icon shows as generic in menus/installers.
 - **Linux AppImage on restricted userns (Ubuntu 23.10+)** aborts in Chromium's zygote before
   any JS runs, so `app.commandLine.appendSwitch('no-sandbox')` and JS relaunches can't fix it.
   `build/linux/appimage-no-sandbox.js` (an `artifactBuildCompleted` hook) repacks the AppImage
